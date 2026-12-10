@@ -24,6 +24,30 @@
           "value": "该递推式用前面的三项逐项确定从下标三起的所有项，并蕴含该数列的普通生成函数是 D-有限的。"
         }
       },
+      "review": {
+        "boundary_cases": "At sequence index zero the single summand equals one. At recurrence index three the last lag equals zero and the equality still uses its negative second-lag coefficient.",
+        "correspondence": {
+          "conclusion": "The prescribed four terms at lags zero through three add to zero with coefficients exactly as in Mathar’s FORMULA entry.",
+          "correspondence": "Lean uses Mathlib catalan and Nat.choose, an inclusive finite sum implemented by Finset.range (n + 1), and the same guarded integer equality.",
+          "definitions": "The ordinary Catalan number is given by the binomial quotient. The sequence scales the signed binomial sum with terms indexed from zero through n by 16^n.",
+          "hypotheses": "Sequence indices start at zero. The recurrence is universal on the natural indices at least three, with integer sequence values and coefficients.",
+          "reviewer": "site-review-f0kVYTatuCLtitr9qf272BgAolBXSB64GYVWBWGkf2E",
+          "scope": "The frozen target is the explicit recurrence. The related geometric interpretation, closed-form generating function and asymptotic formula have separate coordinates.",
+          "source_statement": "OEIS A308815 FORMULA records Mathar’s third-order recurrence. PROG (PARI) gives the signed Catalan sum defining the sequence."
+        },
+        "dependencies": "The target imports only Mathlib, which provides the combinatorial functions, finite sums and arithmetic. The separately pinned Trureturing proof establishes the matching claim.",
+        "domains": "The index n and the summation index i lie in the natural numbers. Values and recurrence coefficients lie in the integers. Each Catalan input and exponent is nonnegative.",
+        "evidence": {
+          "audit_sha256": "b21de36c7849c71616e9dfd974d47c76f6a560eb3c9d7deb62acfb7e74a6ed29",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ef2d0a386d65bc4bb20e63fcb8649809a5db4a5d0c9490ef3169cc1b56fbdec6"
+        },
+        "nonvacuity": "Index three satisfies the recurrence guard and all four referenced sequence terms exist. Its leading coefficient is positive.",
+        "preparer": "site-publication-8d08d9896ee1df1b5253422a180e2bbe6b9ba7da",
+        "reviewer": "site-review-f0kVYTatuCLtitr9qf272BgAolBXSB64GYVWBWGkf2E",
+        "source_sha256": "e425e23637c90a64767bf37804c1f2c4ea4de614c779db6487b9e2af032ae6e7",
+        "target_digest": "26b617c88a13725f113b131c0b8302c6d214c441f1337ec86027902745a71f99"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "8d08d9896ee1df1b5253422a180e2bbe6b9ba7da",
         "sha256": "e425e23637c90a64767bf37804c1f2c4ea4de614c779db6487b9e2af032ae6e7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "26b617c88a13725f113b131c0b8302c6d214c441f1337ec86027902745a71f99"
     }
   }
