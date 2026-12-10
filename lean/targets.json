@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151942-5B88-oeis-a308815-dfinite-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C_k=\\frac{1}{k+1}\\binom{2k}{k}$ be the ordinary Catalan numbers. For every nonnegative integer $n$, define $a_n$ by the signed sum in the PARI implementation of OEIS A308815.\n\n$$a_n = 16^n\\sum_{i=0}^n (-2)^i\\binom{n}{i}C_{2n-i}.$$\n\nMathar conjectured that the following recurrence holds for every integer $n \\ge 3$.\n\n$$\n\\begin{aligned}\n&n(2n+1)a_n - 32(9n-4)(n-1)a_{n-1} \\\\\n&\\quad {}+ 1024(3n^2-23n+29)a_{n-2}\n  + 65536(n-2)(2n-5)a_{n-3} = 0.\n\\end{aligned}\n$$",
+          "title": "Mathar’s third-order recurrence conjecture for OEIS A308815",
+          "value": "The recurrence expresses every term from index three onward in terms of the preceding three terms and implies that the ordinary generating function is D-finite."
+        },
+        "zh": {
+          "statement": "记 $C_k=\\frac{1}{k+1}\\binom{2k}{k}$ 为通常的卡塔兰数。对每个非负整数 $n$，按 OEIS A308815 的 PARI 程序所用的带符号求和式定义 $a_n$。\n\n$$a_n = 16^n\\sum_{i=0}^n (-2)^i\\binom{n}{i}C_{2n-i}.$$\n\nMathar 猜想，对每个整数 $n \\ge 3$，都有以下递推关系。\n\n$$\n\\begin{aligned}\n&n(2n+1)a_n - 32(9n-4)(n-1)a_{n-1} \\\\\n&\\quad {}+ 1024(3n^2-23n+29)a_{n-2}\n  + 65536(n-2)(2n-5)a_{n-3} = 0.\n\\end{aligned}\n$$",
+          "title": "Mathar 关于 OEIS A308815 的三阶递推猜想",
+          "value": "该递推式用前面的三项逐项确定从下标三起的所有项，并蕴含该数列的普通生成函数是 D-有限的。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "FORMULA, “Conjecture: D-finite with recurrence”, credited to R. J. Mathar on 27 January 2020. The signed sum is in PROG (PARI).",
+        "path": "README.md",
+        "prior_credit": "Michel Marcus submitted the OEIS entry on 26 June 2019. R. J. Mathar posed the recurrence on 27 January 2020. Farkas, Moschetti, Naranjo and Pirola give the geometric count in Theorem 1.1. Trureturing gives the complete Lean proof in D5.S1.Recurrence.A308815DFiniteRecurrence.result.",
+        "revision": "8d08d9896ee1df1b5253422a180e2bbe6b9ba7da",
+        "sha256": "e425e23637c90a64767bf37804c1f2c4ea4de614c779db6487b9e2af032ae6e7"
+      },
+      "state": "preparing",
+      "target_digest": "26b617c88a13725f113b131c0b8302c6d214c441f1337ec86027902745a71f99"
+    }
+  }
 }
