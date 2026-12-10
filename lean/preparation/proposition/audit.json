@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "On the range 0 through n the index 2n−i is at least n, so natural subtraction has the usual value. At n=i=0 it gives C₀=1.",
+      "clause": "catalan-definition",
+      "conclusion": "The summand uses C at the single index 2n−i, with that whole difference inside the subscript.",
+      "definitions": "The displayed binomial quotient is the ordinary Catalan number used by Mathlib’s catalan, cast from natural numbers to integers in the summand.",
+      "dependencies": "OEIS A308815 PROG defines C by the binomial quotient. Mathlib supplies the standard catalan function and the canonical integer cast.",
+      "hypotheses": "The division by k+1 in the Catalan formula has a positive denominator at every natural index. Lean uses the natural-valued Catalan function.",
+      "nonvacuity": "The Catalan definition applies already to the only summand at sequence index zero, where the Catalan index is also zero.",
+      "quantifiers": "The ordinary Catalan number is used at each natural Catalan index supplied by the finite sum.",
+      "scope_and_credit": "The Catalan definition follows the OEIS PARI entry and supplies the terms used by Mathar’s recurrence conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the sum consists of i=0 alone and gives 1. At n=1 the two terms cancel and give the displayed OEIS value 0.",
+      "clause": "signed-sequence",
+      "conclusion": "The Lean definition gives the same signed sum a_n as the frozen display and the archived PARI program.",
+      "definitions": "The summand is the integer product (−2)^i times the binomial coefficient n choose i times C at 2n−i. The factor 16^n multiplies the whole sum.",
+      "dependencies": "Mathlib supplies Finset.range, Nat.choose and catalan. The natural binomial and Catalan values are cast to integers before multiplication.",
+      "hypotheses": "Sequence indices are natural and summand arithmetic is integral. The bound i≤n comes from membership in the finite range.",
+      "nonvacuity": "Finset.range (n + 1) contains zero for every n. The signed definition is total and agrees with the first two recorded terms.",
+      "quantifiers": "The sequence is defined for every natural n, including zero. Finset.range (n + 1) sums over each natural i from zero through n.",
+      "scope_and_credit": "The signed base follows PROG and DATA. The archived NAME line prints 2^i, which gives a different value at n=1. Michel Marcus submitted the OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The earliest index n=3 uses a₃, a₂, a₁ and a₀. At smaller natural indices the guard is false.",
+      "clause": "recurrence-quantifier",
+      "conclusion": "The guard implies the displayed integer equality. The registered direction proves that equality for every admissible index.",
+      "definitions": "In the implication the first index is n and the three lags are the natural arguments n−1, n−2 and n−3 of the signed sequence.",
+      "dependencies": "The quantifier ranges over natural numbers and the implication reads the local definition of a308815.",
+      "hypotheses": "The inequality 3≤n is the sole hypothesis of wishpool_target_prop. It follows the first index at which all three lags exist in the zero-indexed sequence.",
+      "nonvacuity": "Taking n=3 satisfies the sole hypothesis and gives four defined sequence values, including a₀ at the last lag.",
+      "quantifiers": "Every natural n is universally quantified, and the conclusion is required whenever 3≤n. Integers satisfying n≥3 give exactly the same admissible indices.",
+      "scope_and_credit": "The universal recurrence is Mathar’s FORMULA entry dated 27 January 2020. The geometric interpretation has its own hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 the coefficient at lag two is 1024 times −13, so signed coefficient arithmetic matters. The last lagged index is exactly zero.",
+      "clause": "recurrence-equality",
+      "conclusion": "The four signed terms sum to zero exactly as in the FORMULA entry and the frozen Lean target, with the minus sign on the first lag.",
+      "definitions": "The coefficients at lags 0, 1, 2 and 3 are n(2n+1), −32(9n−4)(n−1), 1024(3n²−23n+29) and 65536(n−2)(2n−5), respectively.",
+      "dependencies": "The equality uses the local signed sequence and integer operations. The Trureturing theorem supplies the same universal recurrence at the pinned revision.",
+      "hypotheses": "The sequence values and the coefficient operations are in the integers. The preceding guard gives 3≤n for all the lagged indices.",
+      "nonvacuity": "The leading coefficient n(2n+1) is positive at all admissible indices, so the recurrence constrains the term a_n.",
+      "quantifiers": "The entire four-term equality must hold at each natural index satisfying 3≤n, with the same n in all four coefficient polynomials.",
+      "scope_and_credit": "Mathar is credited with the recurrence and Trureturing with the complete positive Lean proof. D-finiteness is a consequence of the recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural subtraction agrees with ordinary subtraction at all evaluated lags. The bound 0≤i≤n also prevents truncation in the Catalan argument.",
+      "clause": "index-and-integer-domains",
+      "conclusion": "The resulting proposition is an integer equality on the prescribed natural tail of the sequence. Cancellation and negative coefficients are permitted.",
+      "definitions": "The sequence type is natural numbers to integers. Indices and exponents are natural, and values, signed powers and recurrence coefficients are integral.",
+      "dependencies": "Mathlib provides the natural and integer types, their canonical casts and the combinatorial functions used by the definition.",
+      "hypotheses": "Zero is included in the sequence domain. The additional inequality 3≤n restricts the recurrence and ensures every lag lies in that domain.",
+      "nonvacuity": "Both domains are inhabited in their intended roles: index zero defines a₀=1 and index three satisfies the recurrence hypothesis.",
+      "quantifiers": "The definition has one natural input n and the recurrence quantifies over natural n from the inclusive lower bound three.",
+      "scope_and_credit": "This domain convention follows the zero offset, signed PARI program and recurrence lags in OEIS A308815.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ef2d0a386d65bc4bb20e63fcb8649809a5db4a5d0c9490ef3169cc1b56fbdec6",
+  "repository": "lean4human/L4H-20261210-151942-5B88-oeis-a308815-dfinite-recurrence",
+  "reviewer_operation": "site-review-f0kVYTatuCLtitr9qf272BgAolBXSB64GYVWBWGkf2E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A308815 PROG lines 284–286 and DATA support the signed Catalan sum, and the first offset is zero. The entire recurrence and its attribution appear on FORMULA line 245. The frozen README specifies the natural indices and inclusive guard, and the Lean target gives the same inclusive sum and all four integer coefficients at the prescribed lags. The D-finiteness wording describes a consequence of the polynomial recurrence. This audit accounts for the complete registered recurrence, while the linked paper’s geometric interpretation and generating-function formula and the separate OEIS asymptotic retain their own scope.",
+  "source_digest": "e425e23637c90a64767bf37804c1f2c4ea4de614c779db6487b9e2af032ae6e7",
+  "target_id": "proposition"
+}
